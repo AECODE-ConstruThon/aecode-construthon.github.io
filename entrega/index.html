@@ -1,0 +1,64 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrega del proyecto · ConstruThon</title><meta name="description" content="Formulario de entrega de ConstruThon."><meta name="theme-color" content="#050507">
+<link rel="icon" href="../assets/icono.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@300,400,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/estilo.css"></head><body>
+<header class="top"><div class="w"><a href="../" aria-label="ConstruThon, inicio"><img src="../assets/logo-aecode.png" alt="AECODE" width="130" height="30"></a>
+<nav class="nav" aria-label="Secciones"><a href="../guia-discord/">Discord</a><a href="../guia-github/">GitHub</a><a href="../entrega/" aria-current="page">Entrega</a></nav></div></header><main><div class="w"><p class="mono" style="margin-top:34px">El sábado · Entrega</p><h1>Entrega de <em>tu proyecto</em></h1>
+<p class="lead">Llena este formulario una sola vez por equipo. Si te equivocas, vuelve a enviarlo: <b>cuenta el último envío</b>.</p>
+<div id="cerrado" class="aviso" hidden><b>Aún no está habilitado.</b> El formulario se abre el sábado 5 de diciembre a las 9:00 (hora de Lima). La hora del corte se anuncia por los canales oficiales.</div>
+<div id="ok" class="ok" hidden role="status"><h2>¡Entrega <em>recibida</em>!</h2><p>Quedó registrada el <b id="r-hora"></b> (hora de Lima).</p><p>N° de recibo: <span class="recibo" id="r-id"></span></p><p style="color:var(--t2)">Guárdalo por si necesitas consultarlo. Si quieres corregir algo, envía el formulario de nuevo: se toma el último.</p></div>
+<form id="f" novalidate hidden>
+<div class="f"><label for="correo">Correo con el que te registraste *</label><input id="correo" type="email" autocomplete="email" required><p class="ayuda">Con él identificamos a tu equipo. Si tu equipo tiene varios correos, usa el tuyo.</p><div class="err" id="e-correo"></div></div>
+<div class="f"><label for="proyecto">Nombre del proyecto *</label><input id="proyecto" type="text" maxlength="80" required><div class="err" id="e-proyecto"></div></div>
+<div class="f"><label for="repo">Enlace de tu repositorio de GitHub *</label><input id="repo" type="url" placeholder="https://github.com/tu-usuario/ct-045-nombre" required><div class="err" id="e-repo"></div></div>
+<div class="f"><label for="prueba">Enlace o canal para probar la solución *</label><input id="prueba" type="text" placeholder="https://…  o  @tu_bot en Telegram" maxlength="300" required><p class="ayuda">Un enlace, un bot de Telegram o WhatsApp, un formulario u otro canal.</p><div class="err" id="e-prueba"></div></div>
+<div class="f"><label for="pasos">Cómo probarla, en pocas líneas (opcional)</label><textarea id="pasos" maxlength="500"></textarea><p class="ayuda">Usuario de prueba, pasos mínimos… Lo demás va en el README.</p></div>
+<div class="f"><label for="video">Enlace a tu video de hasta 3 minutos (opcional)</label><input id="video" type="url" maxlength="300"></div>
+<div class="f"><label class="chk"><input type="checkbox" id="c1"><span>Agregué a la cuenta de AECODE (<b>construthon-aecode</b>) como colaboradora de mi repositorio.</span></label>
+<label class="chk"><input type="checkbox" id="c2"><span>No hay claves, contraseñas ni datos personales en el repositorio.</span></label>
+<label class="chk"><input type="checkbox" id="c3"><span>La solución seguirá disponible hasta el final del Demo Day.</span></label><div class="err" id="e-chk"></div></div>
+<div class="trampa" aria-hidden="true"><label for="web">No llenar</label><input id="web" type="text" tabindex="-1" autocomplete="off"></div>
+<button class="btn" id="enviar" type="submit">Enviar entrega</button><div class="err" id="e-envio" role="alert" style="margin-top:12px;font-size:16px"></div>
+</form></div></main><footer><div class="w"><p><b>ConstruThon es un evento de AECODE.</b> Sábado 5 de diciembre de 2026, de 9:00 a 17:00 (hora de Lima), online por Zoom.</p>
+<p>Los canales oficiales son el grupo de WhatsApp de ConstruThon y <a href="mailto:coordinador@aecode.ai">coordinador@aecode.ai</a>. · <a href="https://hackaton.aecode.ai/bases">Bases oficiales</a> · <a href="https://hackaton.aecode.ai">hackaton.aecode.ai</a></p></div></footer>
+<script>
+const HOOKS=["https://discord.com/api/webhooks/1578548577834369136/CDFrDOjeRkFW3tg1MSWSJit1t9KHkwMjzAeqjdaEiSRzVMqL6SwNSJr58LhtsMPfeafY", "https://discord.com/api/webhooks/1578548743572291721/pP1B7-PlZUWofbjWYKNYgJSUObc9MA74VlvFDEhXgbBV0EQcyO_CmPv_H_8x9aaxmf74", "https://discord.com/api/webhooks/1578548746009059368/j9nPNbbA4MHDe3cWSAkqunsOmOf_NZX4D8I56YhIETxdLSSwGi_Hlwrq6bbbSlTLfU95", "https://discord.com/api/webhooks/1578548748479631524/laiZjU5K8pgJ30fna8-UIWF-3zwWVt_ky-RxxD0yzoQCJCmJjUw-NKzWtzfTIMZ3JrhS", "https://discord.com/api/webhooks/1578548751465840723/EfjmiReQ_QMl3ponAtMHGVIktvEnJ03XHtVpVili7ErR3VsINObv03VfQQyxT-0rXE4g"], ABRE=new Date("2026-12-05T09:00:00-05:00"), prueba=location.search.includes("prueba=1");
+const $=id=>document.getElementById(id), f=$("f");
+if(new Date()<ABRE && !prueba){$("cerrado").hidden=false}else{f.hidden=false}
+const limpia=s=>(s||"").trim();
+function err(id,m){const e=$("e-"+id);if(e)e.textContent=m||""}
+function url(s){try{const u=new URL(s);return u.protocol==="https:"||u.protocol==="http:"}catch(e){return false}}
+f.addEventListener("submit",async ev=>{
+  ev.preventDefault(); if(limpia($("web").value)) return;
+  ["correo","proyecto","repo","prueba","chk","envio"].forEach(k=>err(k,""));
+  const d={correo:limpia($("correo").value).toLowerCase(),proyecto:limpia($("proyecto").value),repo:limpia($("repo").value),prueba:limpia($("prueba").value),pasos:limpia($("pasos").value),video:limpia($("video").value)};
+  let mal=false;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo)){err("correo","Escribe un correo válido.");mal=true}
+  if(d.proyecto.length<2){err("proyecto","Escribe el nombre del proyecto.");mal=true}
+  if(!/^https:\/\/github\.com\/[^\/\s]+\/[^\/\s]+/i.test(d.repo)){err("repo","Pega el enlace de tu repositorio, que empieza con https://github.com/");mal=true}
+  if(d.prueba.length<4){err("prueba","Indica cómo probar la solución.");mal=true}
+  if(d.video && !url(d.video)){err("envio","El enlace del video no es válido. Corrígelo o déjalo vacío.");mal=true}
+  if(!($("c1").checked&&$("c2").checked&&$("c3").checked)){err("chk","Marca las tres confirmaciones.");mal=true}
+  if(mal){const p=document.querySelector(".err:not(:empty)");if(p)p.scrollIntoView({block:"center"});return}
+  const b=$("enviar");b.disabled=true;b.textContent="Enviando…";
+  const ts=new Date().toISOString(), datos=Object.assign({ts},d);
+  let json=JSON.stringify(datos); if(json.length>1700){datos.pasos=datos.pasos.slice(0,200);json=JSON.stringify(datos)}
+  const cuerpo={username:"Formulario de entrega",content:"```json\n"+json+"\n```",embeds:[{title:"Nueva entrega: "+d.proyecto.slice(0,200),color:0x6a4df0,timestamp:ts,fields:[
+    {name:"Correo",value:d.correo.slice(0,200)},{name:"Repositorio",value:d.repo.slice(0,500)},{name:"Probar",value:d.prueba.slice(0,500)}].concat(d.video?[{name:"Video",value:d.video.slice(0,500)}]:[])}],allowed_mentions:{parse:[]}};
+  const orden=HOOKS.slice().sort(()=>Math.random()-.5); let id=null;
+  for(let ronda=0;ronda<4&&!id;ronda++){
+    for(const h of orden){
+      try{const r=await fetch(h+"?wait=true",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cuerpo)});
+        if(r.ok){id=(await r.json()).id;break}
+        if(r.status===429){const j=await r.json().catch(()=>({}));await new Promise(s=>setTimeout(s,Math.min(3000,(j.retry_after||1)*1000)))}
+      }catch(e){}
+    }
+    if(!id)await new Promise(s=>setTimeout(s,1500*(ronda+1)));
+  }
+  if(!id){b.disabled=false;b.textContent="Enviar entrega";err("envio","No pudimos enviar tu entrega. Revisa tu conexión y vuelve a intentarlo; si persiste, escribe a coordinador@aecode.ai con tu repositorio.");return}
+  $("r-id").textContent=String(id).slice(-6);$("r-hora").textContent=new Date().toLocaleString("es-PE",{timeZone:"America/Lima",dateStyle:"long",timeStyle:"medium"});
+  f.hidden=true;$("ok").hidden=false;$("ok").scrollIntoView({block:"center"});
+});
+</script></body></html>
