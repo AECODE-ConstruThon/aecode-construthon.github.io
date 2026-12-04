@@ -24,7 +24,7 @@
 </form></div></main><footer><div class="w"><p><b>ConstruThon es un evento de AECODE.</b> Sábado 5 de diciembre de 2026, de 9:00 a 17:00 (hora de Lima), online por Zoom.</p>
 <p>Los canales oficiales son el grupo de WhatsApp de ConstruThon y <a href="mailto:coordinador@aecode.ai">coordinador@aecode.ai</a>. · <a href="https://hackaton.aecode.ai/bases">Bases oficiales</a> · <a href="https://hackaton.aecode.ai">hackaton.aecode.ai</a></p></div></footer>
 <script>
-const HOOKS=["https://discord.com/api/webhooks/1578548577834369136/CDFrDOjeRkFW3tg1MSWSJit1t9KHkwMjzAeqjdaEiSRzVMqL6SwNSJr58LhtsMPfeafY", "https://discord.com/api/webhooks/1578548743572291721/pP1B7-PlZUWofbjWYKNYgJSUObc9MA74VlvFDEhXgbBV0EQcyO_CmPv_H_8x9aaxmf74", "https://discord.com/api/webhooks/1578548746009059368/j9nPNbbA4MHDe3cWSAkqunsOmOf_NZX4D8I56YhIETxdLSSwGi_Hlwrq6bbbSlTLfU95", "https://discord.com/api/webhooks/1578548748479631524/laiZjU5K8pgJ30fna8-UIWF-3zwWVt_ky-RxxD0yzoQCJCmJjUw-NKzWtzfTIMZ3JrhS", "https://discord.com/api/webhooks/1578548751465840723/EfjmiReQ_QMl3ponAtMHGVIktvEnJ03XHtVpVili7ErR3VsINObv03VfQQyxT-0rXE4g"], ABRE=new Date("2026-12-05T09:00:00-05:00"), prueba=location.search.includes("prueba=1");
+const HOOKS=["https://discord.com/api/webhooks/1578548577834369136/CDFrDOjeRkFW3tg1MSWSJit1t9KHkwMjzAeqjdaEiSRzVMqL6SwNSJr58LhtsMPfeafY", "https://discord.com/api/webhooks/1578548743572291721/pP1B7-PlZUWofbjWYKNYgJSUObc9MA74VlvFDEhXgbBV0EQcyO_CmPv_H_8x9aaxmf74", "https://discord.com/api/webhooks/1578548746009059368/j9nPNbbA4MHDe3cWSAkqunsOmOf_NZX4D8I56YhIETxdLSSwGi_Hlwrq6bbbSlTLfU95", "https://discord.com/api/webhooks/1578548748479631524/laiZjU5K8pgJ30fna8-UIWF-3zwWVt_ky-RxxD0yzoQCJCmJjUw-NKzWtzfTIMZ3JrhS", "https://discord.com/api/webhooks/1578548751465840723/EfjmiReQ_QMl3ponAtMHGVIktvEnJ03XHtVpVili7ErR3VsINObv03VfQQyxT-0rXE4g"], EXEC="https://script.google.com/macros/s/AKfycbyzn-DbuUGXL-s78edKga82qNL8iIlNMmt6nWz-68aK9ffuiGrTH8-W7rpjx15dW-P7/exec", ABRE=new Date("2026-12-05T09:00:00-05:00"), prueba=location.search.includes("prueba=1");
 const $=id=>document.getElementById(id), f=$("f");
 if(new Date()<ABRE && !prueba){$("cerrado").hidden=false}else{f.hidden=false}
 const limpia=s=>(s||"").trim();
@@ -47,18 +47,29 @@ f.addEventListener("submit",async ev=>{
   let json=JSON.stringify(datos); if(json.length>1700){datos.pasos=datos.pasos.slice(0,200);json=JSON.stringify(datos)}
   const cuerpo={username:"Formulario de entrega",content:"```json\n"+json+"\n```",embeds:[{title:"Nueva entrega: "+d.proyecto.slice(0,200),color:0x6a4df0,timestamp:ts,fields:[
     {name:"Correo",value:d.correo.slice(0,200)},{name:"Repositorio",value:d.repo.slice(0,500)},{name:"Probar",value:d.prueba.slice(0,500)}].concat(d.video?[{name:"Video",value:d.video.slice(0,500)}]:[])}],allowed_mentions:{parse:[]}};
-  const orden=HOOKS.slice().sort(()=>Math.random()-.5); let id=null;
-  for(let ronda=0;ronda<4&&!id;ronda++){
-    for(const h of orden){
-      try{const r=await fetch(h+"?wait=true",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cuerpo)});
-        if(r.ok){id=(await r.json()).id;break}
-        if(r.status===429){const j=await r.json().catch(()=>({}));await new Promise(s=>setTimeout(s,Math.min(3000,(j.retry_after||1)*1000)))}
+  let id=null;
+  if(EXEC){   // 1.º directo al Sheet (Apps Script); 2.º, si falla, a la bandeja de Discord
+    for(let k=0;k<2&&!id;k++){
+      try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+        const r=await fetch(EXEC,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(datos),signal:ac.signal});clearTimeout(to);
+        const j=await r.json(); if(j&&j.ok)id=j.recibo;
       }catch(e){}
     }
-    if(!id)await new Promise(s=>setTimeout(s,1500*(ronda+1)));
+  }
+  if(!id){
+    const orden=HOOKS.slice().sort(()=>Math.random()-.5);
+    for(let ronda=0;ronda<4&&!id;ronda++){
+      for(const h of orden){
+        try{const r=await fetch(h+"?wait=true",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cuerpo)});
+          if(r.ok){id=String((await r.json()).id).slice(-6);break}
+          if(r.status===429){const j=await r.json().catch(()=>({}));await new Promise(s=>setTimeout(s,Math.min(3000,(j.retry_after||1)*1000)))}
+        }catch(e){}
+      }
+      if(!id)await new Promise(s=>setTimeout(s,1500*(ronda+1)));
+    }
   }
   if(!id){b.disabled=false;b.textContent="Enviar entrega";err("envio","No pudimos enviar tu entrega. Revisa tu conexión y vuelve a intentarlo; si persiste, escribe a coordinador@aecode.ai con tu repositorio.");return}
-  $("r-id").textContent=String(id).slice(-6);$("r-hora").textContent=new Date().toLocaleString("es-PE",{timeZone:"America/Lima",dateStyle:"long",timeStyle:"medium"});
+  $("r-id").textContent=String(id);$("r-hora").textContent=new Date().toLocaleString("es-PE",{timeZone:"America/Lima",dateStyle:"long",timeStyle:"medium"});
   f.hidden=true;$("ok").hidden=false;$("ok").scrollIntoView({block:"center"});
 });
 </script></body></html>
