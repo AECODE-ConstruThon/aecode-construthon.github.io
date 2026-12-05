@@ -1,0 +1,36 @@
+ConstruThon · 5 de diciembre de 2026
+
+{{primer_nombre}}, tu equipo ya tiene su lugar.
+
+Preparamos el espacio de trabajo de {{equipo}} para el sábado. Código de equipo: {{codigo}}.
+Sábado 5 de diciembre, de 9:00 a 17:00 (hora de Lima), online por Zoom. Equipos de 2 a 4 personas.
+
+PASO 1 · DISCORD
+Tienes una sala de voz con chat de texto incluido. En Discord abre la categoría EQUIPOS y busca la que empieza con tu código. Las salas están abiertas: entra solo a la tuya.
+Entra aquí: https://discord.gg/5AA8E2VhVm
+Es el enlace oficial del servidor de ConstruThon: compártelo solo con tu equipo.
+
+PASO 2 · GITHUB
+Crea tu propio repositorio privado desde la plantilla oficial (unos 3 minutos):
+1. Abre la plantilla y pulsa «Use this template» → «Create a new repository»: https://github.com/AECODE-ConstruThon/plantilla-construthon/generate
+2. Ponle el nombre {{nombre_repo}} y márcalo como Private.
+3. En Settings → Collaborators, agrega a la cuenta de AECODE: construthon-aecode. Sin este paso no podemos revisar tu entrega.
+4. Agrega también a tus compañeros.
+
+GUÍAS PASO A PASO
+- Guía de Discord: https://aecode-construthon.github.io/guia-discord/
+- Guía de GitHub: https://aecode-construthon.github.io/guia-github/
+
+ANTES DEL SÁBADO
+- Lee las bases oficiales: https://hackaton.aecode.ai/bases
+- Completa el README de tu repositorio: ahí va tu entrega escrita (problema, cómo probarla, uso de IA y viabilidad).
+- Usa solo datos de prueba o públicos, y nunca subas claves ni contraseñas.
+
+EL SÁBADO
+El formulario de entrega se abre el sábado a las 9:00 (hora de Lima): https://aecode-construthon.github.io/entrega/
+La hora del corte y el enlace de Zoom te los haremos llegar por los canales oficiales.
+
+¿No puedes entrar a tu sala o al repositorio? Escribe en el canal #soporte de Discord o a coordinador@aecode.ai, indicando tu código {{codigo}}.
+
+ConstruThon es un evento de AECODE. Los canales oficiales son el grupo de WhatsApp de ConstruThon y coordinador@aecode.ai.
+Recibes este correo porque tu equipo se registró en hackaton.aecode.ai.
