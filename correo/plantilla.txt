@@ -28,7 +28,7 @@ ANTES DEL SÁBADO
 
 EL SÁBADO
 El formulario de entrega se abre el sábado a las 9:00 (hora de Lima): https://aecode-construthon.github.io/entrega/
-La hora del corte y el enlace de Zoom te los haremos llegar por los canales oficiales.
+El corte de la entrega es a las 15:00 (hora de Lima). El enlace de Zoom te lo haremos llegar por los canales oficiales.
 
 ¿No puedes entrar a tu sala o al repositorio? Escribe en el canal #soporte de Discord o a coordinador@aecode.ai, indicando tu código {{codigo}}.
 
