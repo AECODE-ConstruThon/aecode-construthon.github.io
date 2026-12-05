@@ -29,3 +29,8 @@ textarea{min-height:120px;resize:vertical}input:focus,textarea:focus,summary:foc
 .trampa{position:absolute;left:-9999px;opacity:0}
 footer{border-top:1px solid var(--ln);margin-top:56px;padding:26px 0 40px;color:var(--t3);font-size:14px}footer b{color:var(--t2)}
 @media(max-width:560px){.paso{grid-template-columns:1fr}.paso .n{padding:0}header.top img{height:18px}}
+
+.paso .cont{min-width:0}.ver{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--ok);background:#101a14;border-radius:0 10px 10px 0;color:var(--t2);font-size:15px}.ver b{color:var(--ok)}
+figure.ilus{margin:14px 0 4px;padding:0}figure.ilus img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--ln);background:#fff}
+figure.ilus figcaption{font-size:14px;color:var(--t3);margin-top:8px;line-height:1.5}figure.ilus figcaption b{color:var(--t2)}
+.num{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:#ff3d7f;color:#fff;font:700 13px/22px var(--sans);text-align:center;margin-right:4px}
