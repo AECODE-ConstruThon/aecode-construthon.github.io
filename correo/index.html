@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Correo de acceso · ConstruThon</title>
+<style>:root{color-scheme:dark;--bg:#050507;--s1:#101016;--ln:#23232e;--t:#f4f4f7;--t2:#b4b4c2;--t3:#9a9aab;--vio:#a78bfa;--lila:#cfc4ff;--btn:#6a4df0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 Inter,system-ui,sans-serif;padding:20px}.w{max-width:980px;margin:0 auto}
+h1{font:400 34px/1.15 Georgia,serif;margin:6px 0 6px}h1 em{color:var(--lila)}h2{font:400 24px/1.2 Georgia,serif;margin:36px 0 10px}.mono{font:500 12px 'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--vio)}
+p{color:var(--t2);margin:6px 0}code{background:#1b1b26;border:1px solid var(--ln);border-radius:6px;padding:1px 7px;color:var(--lila);font-size:.92em}
+.caja{background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:14px 18px;margin:14px 0}.caja b{color:var(--t)}
+.barra{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}button{font:inherit;color:var(--t);background:#1b1b26;border:1px solid #34344a;border-radius:10px;padding:10px 16px;cursor:pointer;min-height:44px}
+button.pri{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}button[aria-pressed=true]{background:var(--btn);border-color:var(--btn)}button:focus-visible,a:focus-visible{outline:3px solid #a6a7ff;outline-offset:2px}
+.marco{display:flex;justify-content:center}iframe{border:1px solid var(--ln);border-radius:12px;background:#050507;height:1500px;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:top}th{font:500 12px 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.aviso{background:#2a2410;border:1px solid #6b5a1c;border-radius:12px;padding:14px 18px;margin:18px 0;color:#f0e2b0}.aviso b{color:#fff}.ok{color:#47cf78;min-height:22px;font-size:14px}
+ol li{color:var(--t2);margin:5px 0}a{color:var(--lila)}@media(max-width:560px){h1{font-size:28px}}</style></head><body><div class="w">
+<p class="mono">Interno · equipo organizador</p><h1>Correo de <em>acceso</em></h1>
+<p>Se envía a cada integrante de cada equipo. Esta página no tiene datos personales: solo la plantilla, con el ejemplo de una persona.</p>
+<div class="aviso"><b>Aún no se envía.</b> El envío espera el visto bueno de Fabrizio.</div>
+<div class="caja"><b>Asunto:</b> ConstruThon: tu acceso a Discord y la plantilla de tu repositorio ({{codigo}})<br><b>Texto de vista previa:</b> Entra a Discord y crea el repositorio de tu equipo. ConstruThon es el sábado 5 de diciembre.</div>
+<h2>Vista previa</h2>
+<div class="barra"><button id="pc" aria-pressed="true">Computador</button><button id="cel" aria-pressed="false">Celular</button></div>
+<div class="marco"><iframe id="f" title="Vista previa del correo" src="demo.html" style="width:640px" sandbox="allow-same-origin"></iframe></div>
+<h2>Copiar la plantilla</h2>
+<div class="barra"><button class="pri" id="c-html">Copiar HTML de la plantilla</button><button id="c-txt">Copiar texto plano</button><a href="plantilla.html" download><button type="button">Descargar plantilla.html</button></a></div>
+<div class="ok" id="msg" role="status"></div>
+<h2>Qué dato va en cada variable</h2>
+<p>La plantilla trae <b>4 variables</b> entre llaves dobles. Todas salen del Sheet «AECODE | ConstruThon · Equipos y accesos», pestaña <b>Personas</b>, una fila por persona.</p>
+<table><tr><th>Variable</th><th>Ejemplo</th><th>De dónde sale</th></tr><tr><td><code>{{primer_nombre}}</code></td><td>Ana</td><td>Personas → columna O «Primer nombre»</td></tr><tr><td><code>{{equipo}}</code></td><td>Los Constructores</td><td>Personas → columna K «Equipo»</td></tr><tr><td><code>{{codigo}}</code></td><td>CT-045</td><td>Personas → columna A «Código»</td></tr><tr><td><code>{{nombre_repo}}</code></td><td>ct-045-los-constructores</td><td>Personas → columna N «Nombre sugerido del repositorio»</td></tr><tr><td><code>Destinatario</code></td><td>correo de la persona</td><td>Personas → columna D «Correo»</td></tr></table>
+<p>Lo demás es fijo: el enlace de Discord es <b>el mismo para todos</b>, y las imágenes del encabezado y del logo ya están en direcciones públicas.</p>
+<h2>Pasos para el envío masivo</h2>
+<ol><li>Abre el Sheet y filtra la pestaña <b>Personas</b> por las filas que tengan correo (5 personas no tienen: su líder comparte el enlace).</li>
+<li>Usa tu herramienta de combinación de correos con la plantilla de arriba, tomando las 4 variables y el destinatario de las columnas indicadas.</li>
+<li>Prueba antes con 3 equipos reales y revisa el resultado en el computador y en el celular.</li>
+<li>Con el visto bueno de Fabrizio, envía por lotes. Los correos del segundo grupo (sin equipo, asistentes, mentores) llevan otro texto.</li></ol>
+<div class="caja"><b>Enlaces que usa el correo:</b> <a href="../guia-discord/">guía de Discord</a> · <a href="../guia-github/">guía de GitHub</a> · <a href="../entrega/">formulario de entrega</a> (se abre el sábado 5, 9:00).</div>
+</div><script>
+const f=document.getElementById('f'),pc=document.getElementById('pc'),cel=document.getElementById('cel'),msg=document.getElementById('msg');
+function modo(m){f.style.width=m==='pc'?'640px':'390px';pc.setAttribute('aria-pressed',m==='pc');cel.setAttribute('aria-pressed',m==='cel')}
+pc.onclick=()=>modo('pc');cel.onclick=()=>modo('cel');
+async function copiar(url,que){try{const t=await (await fetch(url,{cache:'no-store'})).text();await navigator.clipboard.writeText(t);msg.textContent='Copiado: '+que+' ('+t.length+' caracteres).'}catch(e){msg.textContent='No se pudo copiar automáticamente. Usa «Descargar plantilla.html».'}}
+document.getElementById('c-html').onclick=()=>copiar('plantilla.html','plantilla HTML');document.getElementById('c-txt').onclick=()=>copiar('plantilla.txt','texto plano');
+</script></body></html>
