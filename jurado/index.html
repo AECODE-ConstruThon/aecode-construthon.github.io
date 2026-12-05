@@ -1,0 +1,187 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel del jurado · ConstruThon</title><meta name="description" content="Panel de calificación para el jurado de ConstruThon."><meta name="theme-color" content="#050507">
+<link rel="icon" href="../assets/icono.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@300,400,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/estilo.css?v=1796431593"></head><body>
+<header class="top"><div class="w"><a href="../" aria-label="ConstruThon, inicio"><img src="../assets/logo-aecode.png" alt="AECODE" width="130" height="30"></a>
+<nav class="nav" aria-label="Secciones"><a href="../guia-discord/">Discord</a><a href="../guia-github/">GitHub</a><a href="../entrega/">Entrega</a></nav></div></header><main><div class="w"><style>
+.j-bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:14px 18px;margin:18px 0}
+.j-bar .quien{min-width:0}.j-bar .quien b{color:var(--t);overflow-wrap:anywhere}.j-bar .acc{display:flex;gap:8px;flex-wrap:wrap}
+.btn.sec{background:#1b1b26;border:1px solid #34344a;color:var(--t)}.btn.sec:hover{background:#23232f}.btn.mini{padding:10px 16px;font-size:15px;min-height:44px}
+.prog{width:100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.prog .barra{flex:1 1 180px;height:10px;border-radius:999px;background:#23232e;overflow:hidden}.prog .barra i{display:block;height:100%;background:var(--btn);width:0;transition:width .25s}
+.prog span{font:500 13px var(--mono);color:var(--t2)}
+.fase{display:inline-block;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:1px solid}.fase.on{color:var(--ok);border-color:#1f5a35;background:#12261b}.fase.off{color:var(--t2);border-color:#34344a;background:#16161f}
+.eq{background:var(--s1);border:1px solid var(--ln);border-radius:16px;margin:12px 0}.eq[data-abierto="1"]{border-color:var(--vio)}
+.eq>.cab{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:16px 18px;cursor:pointer;min-height:64px;border-radius:16px}
+.eq>.cab:focus-visible{outline:3px solid var(--foco);outline-offset:-3px}.eq .cod{font:600 15px var(--mono);color:var(--vio)}.eq .nom{min-width:0}.eq .nom b{display:block;font-size:17px;overflow-wrap:anywhere}.eq .nom span{display:block;color:var(--t2);font-size:14px;overflow-wrap:anywhere}
+.chip{font:600 12px var(--mono);letter-spacing:.04em;padding:5px 11px;border-radius:999px;border:1px solid;white-space:nowrap}.chip.pend{color:var(--t2);border-color:#34344a}.chip.ok{color:var(--ok);border-color:#1f5a35;background:#12261b}.chip.mod{color:#f0c36a;border-color:#6b5a1c;background:#2a2410}
+.eq .pan{padding:0 18px 20px}.eq .pan[hidden]{display:none}
+.enl{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 6px}.enl a{display:inline-block;max-width:100%;color:var(--lila);background:#1b1b26;border:1px solid #34344a;border-radius:10px;padding:10px 14px;text-decoration:none;font-weight:600;min-height:44px;overflow-wrap:anywhere}
+.enl a:hover{border-color:var(--vio)}.urls{font:500 12px var(--mono);color:var(--t3);overflow-wrap:anywhere;margin:2px 0 8px}
+.crit{border-top:1px solid var(--ln);padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center}
+.crit .tt{min-width:0}.crit h4{margin:0;font:600 17px/1.3 var(--sans)}.crit h4 .pts{font:600 13px var(--mono);color:var(--lila);margin-left:6px;white-space:nowrap}.crit .q{margin:4px 0 0;color:var(--t2);font-size:14.5px}
+.crit .nota{display:flex;align-items:center;gap:8px}.crit .nota label{margin:0;font:500 14px var(--mono);color:var(--t2)}
+.crit input.n{width:88px;text-align:center;font:600 24px var(--mono);min-height:54px;padding:6px 8px}.crit .e{grid-column:1/-1;color:var(--mal);font-size:14px;min-height:0;margin:0}
+.crit.off{opacity:.6}.crit.off .q{color:var(--t3)}.nota-fase{grid-column:1/-1;margin:0;color:var(--t3);font-size:14px}
+.tot{display:flex;flex-wrap:wrap;gap:8px 30px;background:#14122a;border:1px solid #34306a;border-radius:12px;padding:14px 18px;margin:14px 0}.tot div{min-width:0}.tot span{display:block;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}.tot b{font:600 26px var(--mono);color:var(--lila)}.tot small{font-size:15px;color:var(--t2);font-family:var(--mono)}
+.com{margin:6px 0 4px}.cnt{font:500 12px var(--mono);color:var(--t3);text-align:right;margin:4px 0 0}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.msg{margin:12px 0 0;min-height:0;font-size:15px;overflow-wrap:anywhere}.msg.ok{background:#12261b;border:1px solid #1f5a35;border-radius:12px;padding:12px 16px;color:var(--t)}.msg.mal{background:#2a1416;border:1px solid #6b2229;border-radius:12px;padding:12px 16px;color:#ffc9c9}
+#clave{font:600 22px var(--mono);letter-spacing:.12em;text-transform:uppercase;min-height:56px}
+@media(max-width:560px){.eq>.cab{grid-template-columns:auto minmax(0,1fr)}.eq>.cab .chip{grid-column:1/-1;justify-self:start}.crit{grid-template-columns:minmax(0,1fr)}.crit .nota{justify-content:flex-start}.tot b{font-size:22px}.j-bar{padding:12px 14px}.eq .pan{padding:0 14px 18px}.eq>.cab{padding:14px}}
+</style><p class="mono" style="margin-top:34px">ConstruThon · Evaluación · Solo jurado</p>
+<h1 id="titulo" tabindex="-1">Panel del <em>jurado</em></h1>
+<p class="lead">Califica a los equipos finalistas con la rúbrica oficial (Bases, art. 8). Tus notas se guardan al instante; si corriges una, <b>cuenta la última</b>.</p>
+<div id="v-login">
+<form id="f-login" class="aviso" novalidate style="margin-top:22px">
+<div class="f"><label for="clave">Tu clave de jurado</label><input id="clave" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-describedby="a-clave e-clave"><p class="ayuda" id="a-clave">Te la entregó la organización. Es personal: no la compartas.</p><div class="err" id="e-clave" role="alert"></div></div>
+<button class="btn" id="entrar" type="submit">Entrar al panel</button>
+</form>
+</div>
+<div id="v-panel" hidden>
+<div class="j-bar"><div class="quien">Jurado: <b id="nombre"></b></div><div class="acc"><span id="fase" class="fase off"></span><button class="btn sec mini" id="act" type="button">Actualizar</button><button class="btn sec mini" id="salir" type="button">Salir</button></div>
+<div class="prog"><div class="barra" role="progressbar" aria-label="Equipos calificados" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="pb"><i id="pbi"></i></div><span id="pbt"></span></div></div>
+<div id="aviso-f2" class="aviso" hidden></div>
+<div id="lista" aria-live="polite"></div>
+<div id="vacio" class="aviso" hidden><b>Aún no hay finalistas.</b> La organización los publica cuando termina la primera evaluación. Vuelve a intentar con «Actualizar».</div>
+</div>
+<div class="aviso" style="margin-top:34px"><b>Reglas.</b> Notas enteras. Máximos: A 25 · B 25 · C 15 · D 10 · E 25. Los criterios A a D (75 puntos) se califican tras el corte; el criterio E (25 puntos) se habilita el día del Demo Day. En caso de empate decide el criterio B, luego el C y luego el voto del público; las decisiones del jurado son definitivas.</div></div></main><footer><div class="w"><p><b>ConstruThon es un evento de AECODE.</b> Sábado 5 de diciembre de 2026, de 9:00 a 17:00 (hora de Lima), online por Zoom.</p>
+<p>Los canales oficiales son el grupo de WhatsApp de ConstruThon y <a href="mailto:coordinador@aecode.ai">coordinador@aecode.ai</a>. · <a href="https://hackaton.aecode.ai/bases">Bases oficiales</a> · <a href="https://hackaton.aecode.ai">hackaton.aecode.ai</a></p></div></footer><script>
+(function(){
+"use strict";
+const EXEC="https://script.google.com/macros/s/AKfycbyzn-DbuUGXL-s78edKga82qNL8iIlNMmt6nWz-68aK9ffuiGrTH8-W7rpjx15dW-P7/exec", CRIT=[{"id": "A", "nombre": "Problema e impacto", "max": 25, "mira": "El problema es real y está bien delimitado, se sabe a quién le sirve y qué cambia con la solución."}, {"id": "B", "nombre": "Producto que funciona", "max": 25, "mira": "La solución corre, completa su caso de uso y otra persona puede usarla sin ayuda. No basta con mostrar datos: avisa, recomienda, automatiza o guía una decisión."}, {"id": "C", "nombre": "Uso de IA", "max": 15, "mira": "La IA aporta valor real, se puede explicar dónde se usa y el resultado se puede verificar: la decisión final queda en la persona. Se valora el uso de flujos de automatización y agentes de IA."}, {"id": "D", "nombre": "Viabilidad", "max": 10, "mira": "Qué tan cerca está de usarse de verdad: costo de operación, límites, datos necesarios y qué falta para un piloto."}, {"id": "E", "nombre": "Demo y presentación", "max": 25, "mira": "Claridad del problema y de la solución, demostración funcionando en vivo y respuestas a las preguntas del jurado."}];
+const $=id=>document.getElementById(id);
+const LLAVE="ct-jurado-clave", BORR="ct-jurado-borrador";
+const st={clave:null,jurado:"",fase2:false,finalistas:[],mias:{},borr:{},abierto:null,enviando:false};
+function h(tag,at,...hijos){const e=document.createElement(tag);for(const k in (at||{})){const v=at[k];if(v===false||v===null||v===undefined)continue;if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v)}for(const c of hijos.flat()){if(c===null||c===undefined||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function seguro(u){try{const x=new URL(u);return (x.protocol==="https:"||x.protocol==="http:")?x.href:null}catch(e){return null}}
+function entero(s){return /^\s*\d{1,3}\s*$/.test(String(s===undefined||s===null?"":s))?Number(String(s).trim()):null}
+function leerBorr(){try{return JSON.parse(sessionStorage.getItem(BORR)||"{}")||{}}catch(e){return {}}}
+function guardarBorr(){try{sessionStorage.setItem(BORR,JSON.stringify(st.borr))}catch(e){}}
+async function api(cuerpo){
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+  try{const r=await fetch(EXEC,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(cuerpo),signal:ac.signal});
+    const j=await r.json();return j&&typeof j==="object"?j:{ok:false,error:"respuesta"}}
+  catch(e){return {ok:false,error:"red"}}
+  finally{clearTimeout(to)}
+}
+function msgError(j){
+  if(!j)return"Ocurrió un error. Inténtalo de nuevo.";
+  switch(j.error){
+    case"clave":return"La clave no es correcta o ya no está activa. Revísala o pídela de nuevo a la organización.";
+    case"red":return"No hay conexión con el servidor. Revisa tu internet e inténtalo otra vez: lo que escribiste sigue en pantalla.";
+    case"finalista":return"Ese equipo ya no está en la lista de finalistas. Pulsa «Actualizar».";
+    case"fase2":return"El criterio E todavía no está habilitado (se abre el día del Demo Day). Pulsa «Actualizar».";
+    case"rango":return"El criterio "+(j.criterio||"")+" tiene un valor fuera del rango permitido.";
+    default:return"El servidor no pudo guardar ("+String(j.error||"error").slice(0,80)+"). Inténtalo de nuevo en un minuto."}
+}
+/* ---------- cálculo ---------- */
+function valores(c){const b=st.borr[c]||{};const v={};for(const k of CRIT){v[k.id]=entero(b[k.id])}return v}
+function valido(k,v){return v!==null&&v>=0&&v<=k.max}
+function totales(c){const v=valores(c);let ad=0,falta=[];for(const k of CRIT.slice(0,4)){if(valido(k,v[k.id]))ad+=v[k.id];else falta.push(k.id)}
+  const e=CRIT[4],ev=valido(e,v.E)?v.E:0;return{ad,falta,e:ev,total:ad+(st.fase2?ev:0),tieneE:st.fase2&&valido(e,v.E)}}
+function estado(c){const m=st.mias[c];if(!m)return{t:"Pendiente",c:"pend"};
+  const b=st.borr[c];let ig=true;if(b){for(const k of CRIT){const a=(b[k.id]===undefined||b[k.id]===null||b[k.id]==="")?"":String(b[k.id]);const z=(m[k.id]===undefined||m[k.id]===null||m[k.id]==="")?"":String(m[k.id]);if(k.id==="E"&&!st.fase2)continue;if(a!==z)ig=false}if(String(b.comentario||"")!==String(m.comentario||""))ig=false}
+  const ad=["A","B","C","D"].reduce((s,k)=>s+(Number(m[k])||0),0),conE=st.fase2&&m.E!==""&&m.E!==undefined&&m.E!==null;
+  if(!ig)return{t:"Con cambios sin guardar",c:"mod"};
+  return{t:"Guardada · "+(ad+(conE?Number(m.E):0))+" de "+(conE?100:75),c:"ok"}}
+/* ---------- pintar ---------- */
+function pintarBarra(){const n=st.finalistas.length,hechos=st.finalistas.filter(f=>st.mias[f.codigo]).length;
+  $("pbt").textContent="Calificaste "+hechos+" de "+n+" equipos";const pb=$("pb");pb.setAttribute("aria-valuemax",String(Math.max(n,1)));pb.setAttribute("aria-valuenow",String(hechos));pb.setAttribute("aria-valuetext",hechos+" de "+n+" equipos calificados");
+  $("pbi").style.width=(n?Math.round(100*hechos/n):0)+"%";
+  const f=$("fase");f.className="fase "+(st.fase2?"on":"off");f.textContent=st.fase2?"Fase 2 · criterio E habilitado":"Fase 1 · criterios A–D";
+  const a=$("aviso-f2");a.hidden=st.fase2;a.replaceChildren(h("b",{text:"El criterio E se abre el día del Demo Day."}),document.createTextNode(" Por ahora califica A a D (75 puntos). El sábado, cuando empiecen las presentaciones, pulsa «Actualizar» y podrás completar el criterio E."))}
+function pintarTotales(c){const t=totales(c),cont=$("tot-"+c);if(!cont)return;
+  cont.replaceChildren(...[h("div",{},h("span",{text:"A–D"}),h("b",{text:String(t.ad)})," ",h("small",{text:"de 75"})),
+    st.fase2?h("div",{},h("span",{text:"E"}),h("b",{text:String(t.e)})," ",h("small",{text:"de 25"})):null,
+    h("div",{},h("span",{text:st.fase2?"Total":"Total parcial"}),h("b",{text:String(t.total)})," ",h("small",{text:"de "+(st.fase2?100:75)})),
+    t.falta.length?h("div",{},h("span",{text:"Falta"}),h("b",{text:t.falta.join(" · "),style:"font-size:20px"})):null].filter(Boolean))}
+function pintarChip(c){const x=document.querySelector('.eq[data-codigo="'+c+'"] .chip');if(!x)return;const e=estado(c);x.className="chip "+e.c;x.textContent=e.t}
+function errCrit(c,id,txt){const e=$("e-"+c+"-"+id),i=$("n-"+c+"-"+id);if(e)e.textContent=txt||"";if(i){if(txt)i.setAttribute("aria-invalid","true");else i.removeAttribute("aria-invalid")}}
+function validarCrit(c,k,estricto){const i=$("n-"+c+"-"+k.id);if(!i)return true;const raw=i.value;
+  if(raw.trim()===""){errCrit(c,k.id,estricto?"Escribe una nota de 0 a "+k.max+".":"");return !estricto}
+  const v=entero(raw);if(v===null||v<0||v>k.max){errCrit(c,k.id,"Escribe un número entero de 0 a "+k.max+".");return false}errCrit(c,k.id,"");return true}
+function formEquipo(f){
+  const c=f.codigo,m=st.mias[c]||{};
+  if(!st.borr[c]){st.borr[c]={};for(const k of CRIT)st.borr[c][k.id]=(m[k.id]===undefined||m[k.id]===null)?"":String(m[k.id]);st.borr[c].comentario=m.comentario||""}
+  const b=st.borr[c];
+  const repo=seguro(f.repo),prueba=seguro(f.prueba);
+  const enl=h("div",{class:"enl"},repo?h("a",{href:repo,target:"_blank",rel:"noopener noreferrer"},"Abrir el repositorio ↗"):null,prueba?h("a",{href:prueba,target:"_blank",rel:"noopener noreferrer"},"Probar la solución ↗"):null);
+  const urls=h("p",{class:"urls"},[f.repo?"Repositorio: "+f.repo:"",f.prueba?" · Para probar: "+f.prueba:""].filter(Boolean).join(""));
+  const filas=CRIT.map(k=>{
+    const off=k.id==="E"&&!st.fase2,idn="n-"+c+"-"+k.id;
+    const inp=h("input",{id:idn,class:"n",type:"text",inputmode:"numeric",pattern:"[0-9]*",autocomplete:"off",maxlength:"3",value:b[k.id]||"",disabled:off,"aria-describedby":"q-"+c+"-"+k.id+" e-"+c+"-"+k.id,
+      oninput:ev=>{st.borr[c][k.id]=ev.target.value;guardarBorr();validarCrit(c,k,false);pintarTotales(c);pintarChip(c)},onblur:()=>validarCrit(c,k,false)});
+    return h("div",{class:"crit"+(off?" off":""),"data-criterio":k.id},
+      h("div",{class:"tt"},h("h4",{},k.id+" · "+k.nombre,h("span",{class:"pts",text:"(de "+k.max+")"})),h("p",{class:"q",id:"q-"+c+"-"+k.id,text:k.mira})),
+      h("div",{class:"nota"},h("label",{for:idn,text:"Nota"}),inp,h("span",{class:"mono",text:"/ "+k.max})),
+      off?h("p",{class:"nota-fase",text:"Se habilita el día del Demo Day (Fase 2). Mientras tanto no se puede calificar."}):null,
+      h("p",{class:"e",id:"e-"+c+"-"+k.id,role:"alert"}))});
+  const com=h("textarea",{id:"com-"+c,maxlength:"600",rows:"3",oninput:ev=>{st.borr[c].comentario=ev.target.value;guardarBorr();$("cnt-"+c).textContent=ev.target.value.length+" / 600";pintarChip(c)}});com.value=b.comentario||"";
+  const msg=h("div",{class:"msg",id:"msg-"+c,role:"status","aria-live":"polite"});
+  const btn=h("button",{class:"btn",id:"g-"+c,type:"button",onclick:()=>guardar(f)},"Guardar calificación");
+  return h("div",{class:"pan",id:"pan-"+c,role:"group","aria-label":"Calificar a "+f.equipo},enl,urls,filas,
+    h("div",{class:"tot",id:"tot-"+c,"aria-live":"polite"}),
+    h("div",{class:"com"},h("label",{for:"com-"+c,text:"Comentario para la organización (opcional)"}),com,h("p",{class:"cnt",id:"cnt-"+c,text:(b.comentario||"").length+" / 600"})),
+    h("div",{class:"acciones"},btn),msg)}
+function pintarLista(){
+  const L=$("lista");L.replaceChildren();$("vacio").hidden=st.finalistas.length>0;
+  for(const f of st.finalistas){
+    const c=f.codigo,abierto=st.abierto===c,e=estado(c);
+    const cab=h("button",{class:"cab",type:"button","aria-expanded":abierto?"true":"false","aria-controls":"pan-"+c,id:"cab-"+c,onclick:()=>{st.abierto=(st.abierto===c?null:c);pintarLista();const x=$("cab-"+c);if(x&&st.abierto===c)x.scrollIntoView({block:"nearest"})}},
+      h("span",{class:"cod",text:c}),h("span",{class:"nom"},h("b",{text:f.equipo||"(sin nombre)"}),h("span",{text:f.proyecto||""})),h("span",{class:"chip "+e.c,text:e.t}));
+    const sec=h("section",{class:"eq","data-codigo":c,"data-abierto":abierto?"1":"0","aria-label":"Equipo "+c},cab);
+    if(abierto){sec.append(formEquipo(f))}
+    L.append(sec);
+    if(abierto)pintarTotales(c)}
+  pintarBarra()}
+/* ---------- acciones ---------- */
+async function guardar(f){
+  if(st.enviando)return;const c=f.codigo,msg=$("msg-"+c);msg.className="msg";msg.textContent="";
+  let ok=true,primero=null;
+  for(const k of CRIT){if(k.id==="E"&&!st.fase2)continue;const estricto=k.id!=="E";const bien=validarCrit(c,k,estricto);if(!bien){ok=false;if(!primero)primero=$("n-"+c+"-"+k.id)}}
+  if(!ok){msg.className="msg mal";msg.textContent="Revisa las notas marcadas: faltan o están fuera de rango.";if(primero)primero.focus();return}
+  const v=valores(c),cuerpo={accion:"calificar",clave:st.clave,codigo:c,A:v.A,B:v.B,C:v.C,D:v.D,comentario:(st.borr[c].comentario||"").trim()};
+  if(st.fase2&&v.E!==null)cuerpo.E=v.E;
+  st.enviando=true;const b=$("g-"+c);b.disabled=true;b.textContent="Guardando…";
+  const r=await api(cuerpo);st.enviando=false;
+  const b2=$("g-"+c);if(b2){b2.disabled=false;b2.textContent="Guardar calificación"}
+  const m2=$("msg-"+c);
+  if(r&&r.ok){
+    st.mias[c]={A:v.A,B:v.B,C:v.C,D:v.D,E:(st.fase2&&v.E!==null)?v.E:"",comentario:cuerpo.comentario};
+    for(const k of CRIT)st.borr[c][k.id]=(st.mias[c][k.id]===""||st.mias[c][k.id]===undefined)?"":String(st.mias[c][k.id]);st.borr[c].comentario=cuerpo.comentario;guardarBorr();
+    const hora=new Date().toLocaleTimeString("es-PE",{timeZone:"America/Lima",hour:"2-digit",minute:"2-digit"});
+    pintarChip(c);pintarBarra();
+    if(m2){m2.className="msg ok";m2.textContent="Guardada a las "+hora+" (hora de Lima). Puedes corregirla: cuenta la última.";
+      const sig=st.finalistas.find(x=>!st.mias[x.codigo]);if(sig){m2.append(" ",h("button",{class:"btn sec mini",type:"button",onclick:()=>{st.abierto=sig.codigo;pintarLista();const x=$("cab-"+sig.codigo);if(x)x.focus()}},"Siguiente pendiente: "+sig.codigo+" →"))}}
+  }else{
+    if(r&&r.error==="clave"){cerrarSesion("Tu sesión ya no es válida: vuelve a ingresar tu clave.");return}
+    if(m2){m2.className="msg mal";m2.textContent=msgError(r)}
+  }
+}
+function aplicar(j){st.jurado=j.jurado||"";st.fase2=!!j.fase2;st.finalistas=Array.isArray(j.finalistas)?j.finalistas:[];st.mias=j.mias&&typeof j.mias==="object"?j.mias:{};
+  const b=leerBorr();st.borr={};for(const f of st.finalistas){if(b[f.codigo])st.borr[f.codigo]=b[f.codigo]}
+  if(st.abierto&&!st.finalistas.some(f=>f.codigo===st.abierto))st.abierto=null;$("nombre").textContent=st.jurado}
+async function cargar(clave){
+  const j=await api({accion:"finalistas",clave:clave});if(!j.ok)return j;st.clave=clave;aplicar(j);return j}
+function mostrarPanel(){$("v-login").hidden=true;$("v-panel").hidden=false;pintarLista();$("titulo").focus()}
+function cerrarSesion(aviso){st.clave=null;st.abierto=null;try{sessionStorage.removeItem(LLAVE);sessionStorage.removeItem(BORR)}catch(e){}
+  $("v-panel").hidden=true;$("v-login").hidden=false;$("clave").value="";$("e-clave").textContent=aviso||"";$("lista").replaceChildren();$("clave").focus()}
+$("f-login").addEventListener("submit",async ev=>{ev.preventDefault();
+  const clave=$("clave").value.trim().toUpperCase().replace(/\s+/g,"");const e=$("e-clave");e.textContent="";
+  if(clave.length<6){e.textContent="Escribe tu clave completa.";$("clave").setAttribute("aria-invalid","true");$("clave").focus();return}
+  $("clave").removeAttribute("aria-invalid");const b=$("entrar");b.disabled=true;b.textContent="Entrando…";
+  const j=await cargar(clave);b.disabled=false;b.textContent="Entrar al panel";
+  if(!j.ok){e.textContent=msgError(j);$("clave").setAttribute("aria-invalid","true");$("clave").focus();return}
+  try{sessionStorage.setItem(LLAVE,clave)}catch(x){}mostrarPanel()});
+$("salir").addEventListener("click",()=>cerrarSesion(""));
+async function actualizar(silencioso){
+  if(!st.clave)return;const b=$("act");if(!silencioso){b.disabled=true;b.textContent="Actualizando…"}
+  const j=await api({accion:"finalistas",clave:st.clave});if(!silencioso){b.disabled=false;b.textContent="Actualizar"}
+  if(j.ok){aplicar(j);pintarLista()}else if(j.error==="clave"){cerrarSesion("Tu sesión ya no es válida: vuelve a ingresar tu clave.")}else if(!silencioso){$("aviso-f2").hidden=false;$("aviso-f2").replaceChildren(h("b",{text:"No se pudo actualizar. "}),msgError(j))}}
+$("act").addEventListener("click",()=>actualizar(false));
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&st.clave&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))actualizar(true)});
+(async function inicio(){let c=null;try{c=sessionStorage.getItem(LLAVE)}catch(e){}
+  if(c){const j=await cargar(c);if(j.ok){mostrarPanel();return}if(j.error==="clave")cerrarSesion("")}})();
+})();
+</script></body></html>
